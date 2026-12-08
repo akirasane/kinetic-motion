@@ -1,3 +1,9 @@
+## 1.2.0
+
+- Accent is used as a signal only; neutral highlights are ink tints.
+- Active tab is accent text with a rule below; hovered tabs invert.
+- The installer no longer changes motion settings.
+
 ## 1.1.0
 
 - Colors come only from the Kinetic design tokens.

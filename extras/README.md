@@ -28,7 +28,7 @@ node scripts/build.js
 npx @vscode/vsce package --allow-missing-repository
 .\extras\test-install.ps1
 New-Item -ItemType Directory -Force dist | Out-Null
-Compress-Archive .\extras\*, .\kinetic-motion-1.1.0.vsix .\dist\kinetic-bundle-1.1.0.zip -Force
+Compress-Archive .\extras\*, .\kinetic-motion-1.2.0.vsix .distkinetic-bundle-1.2.0.zip -Force
 ```
 
 ## Automatic Marketplace publishing (optional)

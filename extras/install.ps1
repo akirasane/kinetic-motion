@@ -46,7 +46,7 @@ $theme = '"workbench.colorTheme": "Kinetic Ink"'
 if ($json -match '"workbench\.colorTheme"\s*:\s*"[^"]*"') { $json = $json.Replace($Matches[0], $theme) }
 else { $json = Add-Setting $json $theme }
 
-# Kinetic fonts replace earlier values; motion settings you already have win
+# Kinetic fonts replace earlier values
 $mono = "`"'JetBrains Mono', 'IBM Plex Sans Thai', ui-monospace, monospace`""
 $sans = "`"Inter, 'IBM Plex Sans Thai', system-ui, sans-serif`""
 $fonts = [ordered]@{
@@ -58,14 +58,6 @@ foreach ($key in $fonts.Keys) {
     $found = [regex]::Match($json, "`"$([regex]::Escape($key))`"\s*:\s*`"(\\.|[^`"\\])*`"")
     if ($found.Success) { $json = $json.Replace($found.Value, $line) } else { $json = Add-Setting $json $line }
 }
-$defaults = [ordered]@{
-    'editor.cursorSmoothCaretAnimation' = '"on"'; 'editor.cursorBlinking' = '"smooth"'
-    'editor.smoothScrolling' = 'true'; 'workbench.list.smoothScrolling' = 'true'; 'terminal.integrated.smoothScrolling' = 'true'
-}
-foreach ($key in $defaults.Keys) {
-    if (-not $json.Contains("`"$key`"")) { $json = Add-Setting $json "`"$key`": $($defaults[$key])" }
-}
-
 $css = ([uri]"$target\effects\kinetic.css").AbsoluteUri
 if ($json -notmatch '"vscode_custom_css\.imports"') { $json = Add-Setting $json "`"vscode_custom_css.imports`": [`"$css`"]" }
 elseif (-not $json.Contains($css)) { Write-Warning "vscode_custom_css.imports already exists. Add this entry yourself: $css" }
@@ -75,5 +67,5 @@ Write-Host @"
 Done. Close every VS Code window and open it again.
 Optional UI effects: run 'Enable Custom CSS and JS' from the command palette.
 This patches VS Code's own files, so VS Code will report a corrupt installation.
-Font settings now use the Kinetic fonts. Motion settings you already had were left unchanged.
+Font settings now use the Kinetic fonts.
 "@

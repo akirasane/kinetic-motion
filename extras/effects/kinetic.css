@@ -51,7 +51,7 @@
 .quick-input-widget { border-radius: 0 !important; box-shadow: none !important; }
 
 /* Header: orange rule on the active tab draws from the left */
-.monaco-workbench .tabs-container > .tab.active > .tab-border-top-container {
+.monaco-workbench .tabs-container > .tab.active > .tab-border-bottom-container {
   transform-origin: left;
   animation: kn-draw .9s var(--kn-ease) both;
 }

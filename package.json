@@ -2,7 +2,7 @@
   "name": "kinetic-motion",
   "displayName": "Kinetic Motion",
   "description": "The Kinetic design system as VS Code themes: Ink and Bone, one signal orange, JetBrains Mono, Inter and IBM Plex Sans Thai.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "omelettesalmon",
   "license": "MIT",
   "icon": "assets/icon.png",
