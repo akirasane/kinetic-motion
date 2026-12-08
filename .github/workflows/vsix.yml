@@ -1,0 +1,41 @@
+name: Build VSIX
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npx --yes @vscode/vsce@3 package --allow-missing-repository
+      # One release per package.json version: raise the version to get a new download
+      - name: Release the VSIX
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "::notice::$tag already released. Raise the version in package.json for a new one."
+          else
+            gh release create "$tag" *.vsix --target "$GITHUB_SHA" --title "$tag" --notes "Download the .vsix and upload it to the Marketplace."
+          fi
+      # Marketplace publish: stays off until both repository variables exist (see extras/README.md)
+      - uses: azure/login@v3
+        if: vars.AZURE_CLIENT_ID != ''
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Publish to the Marketplace
+        if: vars.AZURE_CLIENT_ID != ''
+        run: npx --yes @vscode/vsce@3 publish --azure-credential --skip-duplicate --packagePath *.vsix

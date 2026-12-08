@@ -1,0 +1,78 @@
+/* Kinetic effects. Optional: needs a custom CSS loader extension.
+   Calm motion, square corners, no glow or gradients. Works with Ink and Bone. */
+:root {
+  --kn-accent: #ff5b1f;
+  --kn-ease: cubic-bezier(.2, .85, .2, 1);
+}
+
+/* Square corners */
+.monaco-workbench .quick-input-widget,
+.monaco-editor .suggest-widget,
+.monaco-hover,
+.context-view .monaco-menu-container,
+.monaco-menu,
+.notification-toast,
+.monaco-dialog-box,
+.monaco-button,
+.monaco-inputbox,
+.monaco-scrollable-element > .scrollbar > .slider { border-radius: 0 !important; }
+
+/* Panel and sidebar titles in display type */
+.monaco-workbench .part > .title > .title-label h2 {
+  font-family: Anton, "IBM Plex Sans Thai", Impact, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Active tab: orange rule draws in from the left */
+.monaco-workbench .tabs-container > .tab.active > .tab-border-top-container {
+  transform-origin: left;
+  animation: kn-draw .6s var(--kn-ease) both;
+}
+.monaco-workbench .tabs-container > .tab { transition: background-color .3s, color .3s; }
+
+/* Code and popups rise gently */
+.monaco-editor .lines-content > .view-lines { animation: kn-rise .8s var(--kn-ease) both; }
+.monaco-workbench .quick-input-widget,
+.monaco-editor .suggest-widget,
+.monaco-hover,
+.context-view .monaco-menu-container,
+.notification-toast,
+.monaco-dialog-box { animation: kn-rise .35s var(--kn-ease) both; }
+
+/* Rows slide right on hover, like Kinetic index rows */
+.monaco-list-row { transition: background-color .25s; }
+.monaco-list-row .monaco-tl-contents { transition: translate .35s var(--kn-ease); }
+.monaco-list-row:hover .monaco-tl-contents { translate: 4px 0; }
+.monaco-list-row.selected { box-shadow: inset 2px 0 0 var(--kn-accent); }
+
+/* Buttons lift */
+.monaco-button { transition: translate .25s var(--kn-ease); }
+.monaco-button:hover { translate: 0 -2px; }
+
+/* Empty editor: the product name with an orange period */
+.monaco-workbench .part.editor .editor-group-watermark .letterpress {
+  background-image: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.monaco-workbench .part.editor .editor-group-watermark .letterpress::after {
+  content: "● KINETIC";
+  font: 500 13px/16px "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+  color: var(--kn-accent);
+}
+
+@keyframes kn-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kn-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .monaco-workbench *,
+  .monaco-workbench *::before,
+  .monaco-workbench *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

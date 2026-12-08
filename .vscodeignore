@@ -1,0 +1,6 @@
+*.vsix
+extras/**
+dist/**
+TASKS.md
+.gitignore
+.github/**

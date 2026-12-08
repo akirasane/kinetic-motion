@@ -1,0 +1,44 @@
+{
+  "name": "kinetic-motion",
+  "displayName": "Kinetic Motion",
+  "description": "Calm Kinetic themes: ink black or bone paper with one signal orange, plus a matching Markdown preview.",
+  "version": "1.0.0",
+  "publisher": "omelettesalmon",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "light",
+    "theme",
+    "minimal",
+    "orange",
+    "markdown"
+  ],
+  "galleryBanner": {
+    "color": "#0b0b0b",
+    "theme": "dark"
+  },
+  "contributes": {
+    "markdown.previewStyles": [
+      "./media/markdown.css"
+    ],
+    "themes": [
+      {
+        "label": "Kinetic Ink",
+        "uiTheme": "vs-dark",
+        "path": "./themes/kinetic-ink-color-theme.json"
+      },
+      {
+        "label": "Kinetic Bone",
+        "uiTheme": "vs",
+        "path": "./themes/kinetic-bone-color-theme.json"
+      }
+    ]
+  }
+}
