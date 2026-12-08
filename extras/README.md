@@ -1,6 +1,6 @@
 # Extras (personal setup, not part of the Marketplace package)
 
-Fonts (JetBrains Mono, IBM Plex Sans Thai, Anton; OFL), UI effects, the Markdown Preview Enhanced style and an installer.
+Fonts (JetBrains Mono, Inter, IBM Plex Sans Thai, Anton; OFL), UI effects, the Markdown Preview Enhanced style and an installer.
 
 ## Install everything (Windows)
 
@@ -10,7 +10,7 @@ Unzip the bundle (or use this folder), then run:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Changed files are backed up as `*.bak`.
+The installer replaces your font settings with the Kinetic fonts. Changed files are backed up as `*.bak`.
 
 ## UI effects (optional, patches VS Code)
 
@@ -24,10 +24,11 @@ cannot write). After a VS Code update or an edit to `effects/kinetic.css`, run
 ## Build (from the repository root)
 
 ```powershell
+node scripts/build.js
 npx @vscode/vsce package --allow-missing-repository
 .\extras\test-install.ps1
 New-Item -ItemType Directory -Force dist | Out-Null
-Compress-Archive .\extras\*, .\kinetic-motion-1.0.0.vsix .\dist\kinetic-bundle-1.0.0.zip -Force
+Compress-Archive .\extras\*, .\kinetic-motion-1.1.0.vsix .\dist\kinetic-bundle-1.1.0.zip -Force
 ```
 
 ## Automatic Marketplace publishing (optional)

@@ -10,20 +10,14 @@ Calm themes from the Kinetic design system: **Kinetic Ink** (dark) and **Kinetic
 
 Open the command palette, run **Preferences: Color Theme**, and choose **Kinetic Ink** or **Kinetic Bone**.
 
-## Optional settings
+## Fonts
 
-The theme does not change your settings. For smoother motion, add these to `settings.json`:
+The theme uses the Kinetic fonts: JetBrains Mono for code, Inter for text, IBM Plex Sans Thai for Thai and Anton for titles. Install them from Google Fonts. The extension sets them as default settings; values in your own `settings.json` win.
 
-```json
-"editor.cursorSmoothCaretAnimation": "on",
-"editor.cursorBlinking": "smooth",
-"editor.smoothScrolling": true,
-"workbench.list.smoothScrolling": true,
-"terminal.integrated.smoothScrolling": true
-```
+## What a theme cannot do
 
-The theme pairs well with JetBrains Mono and IBM Plex Sans Thai, which you install yourself:
+VS Code themes cannot change UI fonts, corners or motion. Those are in the optional `extras/effects/kinetic.css` in the repository.
 
-```json
-"editor.fontFamily": "'JetBrains Mono', 'IBM Plex Sans Thai', Consolas, monospace"
-```
+## Design source
+
+Colors come only from `design/tokens.json`. After a change, run `node scripts/build.js`.

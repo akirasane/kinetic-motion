@@ -1,72 +1,106 @@
-/* Kinetic effects. Optional: needs a custom CSS loader extension.
-   Calm motion, square corners, no glow or gradients. Works with Ink and Bone. */
+/* Kinetic UI. Optional: needs a custom CSS loader extension.
+   Type, corners and motion from the Kinetic design system. Colors come from the active theme. */
 :root {
+  --kn-display: Anton, "IBM Plex Sans Thai", Impact, sans-serif;
+  --kn-sans: Inter, "IBM Plex Sans Thai", system-ui, sans-serif;
+  --kn-mono: "JetBrains Mono", "IBM Plex Sans Thai", ui-monospace, monospace;
   --kn-accent: #ff5b1f;
   --kn-ease: cubic-bezier(.2, .85, .2, 1);
 }
 
-/* Square corners */
-.monaco-workbench .quick-input-widget,
-.monaco-editor .suggest-widget,
-.monaco-hover,
-.context-view .monaco-menu-container,
-.monaco-menu,
-.notification-toast,
-.monaco-dialog-box,
-.monaco-button,
-.monaco-inputbox,
-.monaco-scrollable-element > .scrollbar > .slider { border-radius: 0 !important; }
+/* UI text is Inter */
+.monaco-workbench,
+.monaco-workbench.windows,
+.monaco-workbench.mac,
+.monaco-workbench.linux { font-family: var(--kn-sans) !important; }
 
-/* Panel and sidebar titles in display type */
-.monaco-workbench .part > .title > .title-label h2 {
-  font-family: Anton, "IBM Plex Sans Thai", Impact, sans-serif;
-  font-size: 15px;
-  font-weight: 400;
+/* Labels are mono caps (header, status, section rows) */
+.monaco-workbench .part.statusbar,
+.monaco-workbench .breadcrumbs-control,
+.monaco-workbench .tabs-container > .tab,
+.monaco-workbench .part.titlebar .window-title,
+.monaco-workbench .menubar,
+.monaco-keybinding-key { font-family: var(--kn-mono) !important; }
+
+.monaco-workbench .pane-header > .title,
+.monaco-workbench .part.panel > .title .action-label,
+.monaco-workbench .part.auxiliarybar > .title .action-label {
+  font-family: var(--kn-mono) !important;
+  font-weight: 500 !important;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
 
-/* Active tab: orange rule draws in from the left */
+/* Screen titles are display type */
+.monaco-workbench .part > .title > .title-label h2,
+.monaco-workbench .quick-input-title,
+.monaco-dialog-box .dialog-message-text,
+.monaco-workbench .gettingStartedContainer h1 {
+  font-family: var(--kn-display) !important;
+  font-weight: 700 !important;
+  font-synthesis: none;
+  text-transform: uppercase;
+}
+.monaco-workbench .part > .title > .title-label h2 { font-size: 16px; }
+
+/* Corners and depth: square, no shadows, no gradients */
+.monaco-workbench *,
+.monaco-workbench *::before,
+.monaco-workbench *::after,
+.context-view *,
+.quick-input-widget { border-radius: 0 !important; box-shadow: none !important; }
+
+/* Header: orange rule on the active tab draws from the left */
 .monaco-workbench .tabs-container > .tab.active > .tab-border-top-container {
   transform-origin: left;
-  animation: kn-draw .6s var(--kn-ease) both;
+  animation: kn-draw .9s var(--kn-ease) both;
 }
-.monaco-workbench .tabs-container > .tab { transition: background-color .3s, color .3s; }
 
-/* Code and popups rise gently */
-.monaco-editor .lines-content > .view-lines { animation: kn-rise .8s var(--kn-ease) both; }
+/* Buttons: bold, 28px sides, lift 3px */
+.monaco-text-button { padding-left: 28px !important; padding-right: 28px !important; font-weight: 700; transition: translate .2s; }
+.monaco-text-button.secondary { font-weight: 400; }
+.monaco-text-button:hover:not(.disabled) { translate: 0 -3px; }
+
+/* Index rows: hover inverts (theme colors) and indents */
+.monaco-list-row { transition: background-color .25s, color .25s; }
+.monaco-list-row .monaco-tl-contents { transition: translate .35s var(--kn-ease); }
+.monaco-list-row:hover .monaco-tl-contents { translate: 16px 0; }
+.monaco-list-row.selected { border-left: 2px solid var(--kn-accent); box-sizing: border-box; }
+
+/* Lines and blocks rise from below */
+.monaco-editor .lines-content > .view-lines,
 .monaco-workbench .quick-input-widget,
 .monaco-editor .suggest-widget,
 .monaco-hover,
 .context-view .monaco-menu-container,
 .notification-toast,
-.monaco-dialog-box { animation: kn-rise .35s var(--kn-ease) both; }
+.monaco-dialog-box { animation: kn-rise .8s var(--kn-ease) both; }
 
-/* Rows slide right on hover, like Kinetic index rows */
-.monaco-list-row { transition: background-color .25s; }
-.monaco-list-row .monaco-tl-contents { transition: translate .35s var(--kn-ease); }
-.monaco-list-row:hover .monaco-tl-contents { translate: 4px 0; }
-.monaco-list-row.selected { box-shadow: inset 2px 0 0 var(--kn-accent); }
+/* Success dot in the status bar remote item */
+.monaco-workbench .part.statusbar .statusbar-item.remote-kind a::before { content: "● "; }
 
-/* Buttons lift */
-.monaco-button { transition: translate .25s var(--kn-ease); }
-.monaco-button:hover { translate: 0 -2px; }
-
-/* Empty editor: the product name with an orange period */
+/* Empty editor: product name in display type with an accent period */
 .monaco-workbench .part.editor .editor-group-watermark .letterpress {
   background-image: none !important;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+.monaco-workbench .part.editor .editor-group-watermark .letterpress::before {
+  content: "KINETIC";
+  font: 400 96px/1 var(--kn-display);
+  color: var(--vscode-foreground);
+}
 .monaco-workbench .part.editor .editor-group-watermark .letterpress::after {
-  content: "● KINETIC";
-  font: 500 13px/16px "JetBrains Mono", monospace;
-  letter-spacing: .1em;
+  content: ".";
+  font: 400 96px/1 var(--kn-display);
   color: var(--kn-accent);
+  animation: kn-pop .5s cubic-bezier(.3, 1.7, .5, 1) .4s both;
 }
 
 @keyframes kn-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes kn-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes kn-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes kn-pop { from { scale: 0; } to { scale: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   .monaco-workbench *,

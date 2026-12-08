@@ -18,7 +18,7 @@ try {
     Assert (Test-Path "$env:USERPROFILE\.crossnote\style.less") 'style.less missing'
     Assert (Test-Path "$env:USERPROFILE\vscode-themes\kinetic\extras\effects\kinetic.css") 'kinetic.css missing'
     Assert ([regex]::Matches($text, '"editor\.fontFamily"').Count -eq 1) 'font default duplicated or missing'
-    Assert ([regex]::Matches($text, '"chat\.fontFamily"').Count -eq 1 -and $text -match 'Mine') 'user value overwritten'
+    Assert ([regex]::Matches($text, '"chat\.fontFamily"').Count -eq 1 -and $text -notmatch 'Mine' -and $text -match 'Inter') 'font not replaced'
     'PASS'
 }
 finally {

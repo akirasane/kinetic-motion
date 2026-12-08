@@ -1,5 +1,7 @@
 *.vsix
 extras/**
+design/**
+scripts/**
 dist/**
 TASKS.md
 .gitignore

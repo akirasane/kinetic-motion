@@ -46,12 +46,19 @@ $theme = '"workbench.colorTheme": "Kinetic Ink"'
 if ($json -match '"workbench\.colorTheme"\s*:\s*"[^"]*"') { $json = $json.Replace($Matches[0], $theme) }
 else { $json = Add-Setting $json $theme }
 
-# The public theme ships no defaults, so set them here; the user's own values win
-$mono = "`"'JetBrains Mono', 'IBM Plex Sans Thai', Consolas, monospace`""
-$sans = "`"'IBM Plex Sans Thai', 'Segoe UI', sans-serif`""
-$defaults = [ordered]@{
+# Kinetic fonts replace earlier values; motion settings you already have win
+$mono = "`"'JetBrains Mono', 'IBM Plex Sans Thai', ui-monospace, monospace`""
+$sans = "`"Inter, 'IBM Plex Sans Thai', system-ui, sans-serif`""
+$fonts = [ordered]@{
     'editor.fontFamily' = $mono; 'terminal.integrated.fontFamily' = $mono
     'markdown.preview.fontFamily' = $sans; 'chat.fontFamily' = $sans
+}
+foreach ($key in $fonts.Keys) {
+    $line = "`"$key`": $($fonts[$key])"
+    $found = [regex]::Match($json, "`"$([regex]::Escape($key))`"\s*:\s*`"(\\.|[^`"\\])*`"")
+    if ($found.Success) { $json = $json.Replace($found.Value, $line) } else { $json = Add-Setting $json $line }
+}
+$defaults = [ordered]@{
     'editor.cursorSmoothCaretAnimation' = '"on"'; 'editor.cursorBlinking' = '"smooth"'
     'editor.smoothScrolling' = 'true'; 'workbench.list.smoothScrolling' = 'true'; 'terminal.integrated.smoothScrolling' = 'true'
 }
@@ -68,5 +75,5 @@ Write-Host @"
 Done. Close every VS Code window and open it again.
 Optional UI effects: run 'Enable Custom CSS and JS' from the command palette.
 This patches VS Code's own files, so VS Code will report a corrupt installation.
-Font and motion settings you already had were left unchanged.
+Font settings now use the Kinetic fonts. Motion settings you already had were left unchanged.
 "@

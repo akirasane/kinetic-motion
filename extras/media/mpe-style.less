@@ -1,61 +1,74 @@
+// Generated from media/markdown.css by scripts/build.js
 .markdown-preview.markdown-preview {
-  --kn-ground: #0b0b0b; --kn-surface: #111111; --kn-ink: #ede9e1; --kn-muted: #bdb8ae; --kn-subtle: #8f8a80; --kn-line: #2a2a2a; --kn-text-accent: #ff7a45; --kn-str: #a3c9a0; --kn-type: #9fbfd4; --kn-fn: #f0c9a0; --kn-num: #d8b4d0; --kn-accent: #ff5b1f;
-  background-color: var(--kn-ground) !important;
-  color: var(--kn-ink) !important;
-  font-family: Inter, 'IBM Plex Sans Thai', 'Segoe UI', sans-serif !important;
-  line-height: 1.7;
-  animation: kn-md-in .8s ease both;
+  --ground: #0b0b0b; --surface: #111111; --ink: #ede9e1; --ink-muted: #bdb8ae; --ink-soft: #a8a398; --ink-subtle: #8f8a80;
+  --line: #2a2a2a; --accent: #ff5b1f; --on-accent: #0b0b0b; --ok: #7bd88f; --warn: #fbbf24; --danger: #f87171;
+  --accent-text: #ff5b1f;
+  --display: Anton, "IBM Plex Sans Thai", Impact, sans-serif;
+  --sans: Inter, "IBM Plex Sans Thai", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "IBM Plex Sans Thai", ui-monospace, monospace;
 
-  h1, h2, h3, h4, h5, h6 { color: var(--kn-ink) !important; border-color: var(--kn-line) !important; }
-  h1, h2 { font-family: Anton, 'IBM Plex Sans Thai', Impact, sans-serif !important; font-weight: 700; font-synthesis: none; text-transform: uppercase; line-height: 1.2; }
-  h1 { font-size: 3em; border: 0; }
-  h2 { font-size: 2em; position: relative; padding-bottom: .35em; }
-  h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--kn-ink); transform-origin: left; animation: kn-md-draw 1.2s cubic-bezier(.2, .85, .2, 1) both; }
-  h4, h5, h6 { font-family: 'JetBrains Mono', 'IBM Plex Sans Thai', monospace !important; text-transform: uppercase; color: var(--kn-subtle) !important; }
-  a { color: var(--kn-text-accent) !important; }
-  li::marker { color: var(--kn-text-accent); }
-  hr { height: 1px; border: 0; background: var(--kn-line) !important; }
-  blockquote { color: var(--kn-muted) !important; background: var(--kn-surface) !important; border: 0 !important; padding: 12px 20px; }
-  blockquote::before { content: "\201C"; display: block; font: 48px/.8 Anton, sans-serif; color: var(--kn-accent); }
+  background-color: var(--ground) !important;
+  color: var(--ink-muted) !important;
+  font: 400 15px/24px var(--sans) !important;
 
-  pre, code, pre code { font-family: 'JetBrains Mono', 'IBM Plex Sans Thai', Consolas, monospace !important; }
-  :not(pre) > code { color: var(--kn-str) !important; background: var(--kn-surface) !important; border-radius: 0; padding: 2px 6px; }
-  pre { background: var(--kn-surface) !important; color: var(--kn-ink) !important; border: 1px solid var(--kn-line) !important; border-radius: 0 !important; }
-  pre code { background: transparent !important; color: var(--kn-ink) !important; }
+  h1, h2, h3, h4, h5, h6 { color: var(--ink) !important; border: 0 !important; }
+  /* Anton has one weight; 700 turns only the Thai glyphs bold */
+  h1, h2 { font-family: var(--display); font-weight: 700; font-synthesis: none; text-transform: uppercase; line-height: 1.2; }
+  h1 { font-size: 64px; margin: 32px 0 24px; animation: kn-rise .8s cubic-bezier(.2, .85, .2, 1) both; }
+  h2 { font-size: 44px; margin: 64px 0 24px; position: relative; padding-top: 16px; }
+  h2::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); transform-origin: left; animation: kn-draw .9s cubic-bezier(.2, .85, .2, 1) both; }
+  h3 { font: 700 20px/1.3 var(--sans); margin: 32px 0 8px; }
+  h4, h5, h6 { font: 500 13px/16px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-subtle) !important; margin: 24px 0 16px; }
+  :is(h1, h2, h3, h4, h5, h6):lang(th) { letter-spacing: 0; }
 
-  .hljs-comment, .hljs-quote, .token.comment { color: var(--kn-subtle) !important; font-style: italic; }
-  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-name, .token.keyword, .token.tag, .token.boolean { color: var(--kn-text-accent) !important; }
-  .hljs-string, .hljs-regexp, .token.string, .token.attr-value { color: var(--kn-str) !important; }
-  .hljs-title, .hljs-section, .hljs-attribute, .token.function, .token.attr-name { color: var(--kn-fn) !important; }
-  .hljs-type, .hljs-built_in, .hljs-class, .hljs-attr, .token.class-name, .token.builtin, .token.property { color: var(--kn-type) !important; }
-  .hljs-number, .hljs-symbol, .token.number, .token.constant { color: var(--kn-num) !important; }
-  .token.operator, .token.punctuation { color: var(--kn-muted) !important; background: transparent !important; }
+  strong { color: var(--ink); font-weight: 700; }
+  a { color: var(--accent-text) !important; text-decoration: underline; text-underline-offset: 4px; }
+  li::marker { color: var(--accent-text); }
+  hr { height: 1px; border: 0; background: var(--line) !important; margin: 48px 0; }
 
-  table { border-collapse: collapse; }
-  table th { font-family: 'JetBrains Mono', 'IBM Plex Sans Thai', monospace; text-transform: uppercase; color: var(--kn-subtle) !important; }
-  table td, table th { border-color: var(--kn-line) !important; }
+  blockquote { color: var(--ink) !important; background: transparent !important; border: 0 !important; padding: 0; margin: 32px 0; font-size: 22px; line-height: 1.6; }
+  blockquote::before { content: "\201C"; display: block; font: 400 96px/.6 var(--display); color: var(--accent); }
+
+  code, pre, pre code { font-family: var(--mono) !important; }
+  :not(pre) > code { color: var(--ink) !important; background: var(--surface) !important; border-radius: 0; padding: 2px 6px; }
+  pre { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; border-radius: 0 !important; padding: 24px; }
+  pre code { background: transparent !important; color: var(--ink) !important; }
+
+  .hljs-comment, .hljs-quote, .token.comment { color: var(--ink-subtle) !important; font-style: italic; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-name, .token.keyword, .token.tag, .token.boolean { color: var(--accent-text) !important; font-weight: 700; }
+  .hljs-string, .hljs-regexp, .token.string, .token.attr-value { color: var(--ok) !important; }
+  .hljs-title, .hljs-section, .token.function { color: var(--ink) !important; font-weight: 700; }
+  .hljs-type, .hljs-built_in, .hljs-class, .token.class-name, .token.builtin { color: var(--warn) !important; }
+  .hljs-attr, .hljs-attribute, .token.property, .token.attr-name { color: var(--ink-muted) !important; }
+  .hljs-number, .hljs-symbol, .token.number, .token.constant { color: var(--warn) !important; }
+  .token.operator, .token.punctuation { color: var(--ink-subtle) !important; background: transparent !important; }
+
+  /* Index rows: invert on hover */
+  table { border-collapse: collapse; border-top: 1px solid var(--line); }
+  table th { font: 500 12px/16px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-subtle) !important; }
+  table td, table th { border: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 20px 8px; }
   table tr { background: transparent !important; }
   table tbody tr { transition: background-color .25s, color .25s; }
-  table tbody tr:hover { background: var(--kn-ink) !important; color: var(--kn-ground) !important; }
-  table tbody tr:hover code { background: transparent !important; color: inherit !important; }
+  table tbody tr:hover { background: var(--ink) !important; color: var(--ground) !important; }
+  table tbody tr:hover * { background: transparent !important; color: inherit !important; }
 
   img { border-radius: 0; }
-  ::selection { background: var(--kn-accent); color: #0b0b0b; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
 
   .mermaid svg {
-    .node rect, .node circle, .node ellipse, .node polygon, .node path, rect.actor, .classGroup rect, .statediagram-state rect, .er.entityBox { fill: var(--kn-surface) !important; stroke: var(--kn-ink) !important; stroke-width: 1px !important; }
-    .cluster rect { fill: transparent !important; stroke: var(--kn-line) !important; }
-    text, tspan, .messageText, .loopText, .titleText { fill: var(--kn-ink) !important; }
-    .nodeLabel, .edgeLabel, .cluster-label span, foreignObject div, foreignObject span, foreignObject p { color: var(--kn-ink) !important; }
-    .edgeLabel, .edgeLabel p { background: var(--kn-ground) !important; }
-    .edgeLabel rect, .labelBox { fill: var(--kn-ground) !important; stroke: var(--kn-line) !important; }
-    .flowchart-link, .transition, .relation, .messageLine0, .messageLine1, .relationshipLine { stroke: var(--kn-accent) !important; fill: none !important; }
-    marker path, .arrowheadPath, .marker { fill: var(--kn-accent) !important; stroke: var(--kn-accent) !important; }
-    .actor-line, .loopLine { stroke: var(--kn-line) !important; }
-    .note, rect.note, .activation0, .activation1, .activation2 { fill: var(--kn-surface) !important; stroke: var(--kn-accent) !important; }
+    .node rect, .node circle, .node ellipse, .node polygon, .node path, rect.actor, .classGroup rect, .statediagram-state rect, .er.entityBox { fill: var(--surface) !important; stroke: var(--ink) !important; stroke-width: 1px !important; }
+    .cluster rect { fill: transparent !important; stroke: var(--line) !important; }
+    text, tspan, .messageText, .loopText, .titleText { fill: var(--ink) !important; }
+    .nodeLabel, .edgeLabel, .cluster-label span, foreignObject div, foreignObject span, foreignObject p { color: var(--ink) !important; }
+    .edgeLabel, .edgeLabel p { background: var(--ground) !important; }
+    .edgeLabel rect, .labelBox { fill: var(--ground) !important; stroke: var(--line) !important; }
+    .flowchart-link, .transition, .relation, .messageLine0, .messageLine1, .relationshipLine { stroke: var(--accent) !important; fill: none !important; }
+    marker path, .arrowheadPath, .marker { fill: var(--accent) !important; stroke: var(--accent) !important; }
+    .actor-line, .loopLine { stroke: var(--line) !important; }
+    .note, rect.note, .activation0, .activation1, .activation2 { fill: var(--surface) !important; stroke: var(--accent) !important; }
   }
 }
 
-@keyframes kn-md-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes kn-md-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+@keyframes kn-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kn-rise { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }

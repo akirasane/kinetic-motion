@@ -1,8 +1,8 @@
 {
   "name": "kinetic-motion",
   "displayName": "Kinetic Motion",
-  "description": "Calm Kinetic themes: ink black or bone paper with one signal orange, plus a matching Markdown preview.",
-  "version": "1.0.0",
+  "description": "The Kinetic design system as VS Code themes: Ink and Bone, one signal orange, JetBrains Mono, Inter and IBM Plex Sans Thai.",
+  "version": "1.1.0",
   "publisher": "omelettesalmon",
   "license": "MIT",
   "icon": "assets/icon.png",
@@ -39,6 +39,18 @@
         "uiTheme": "vs",
         "path": "./themes/kinetic-bone-color-theme.json"
       }
-    ]
+    ],
+    "configurationDefaults": {
+      "editor.fontFamily": "'JetBrains Mono', 'IBM Plex Sans Thai', ui-monospace, monospace",
+      "editor.fontSize": 15,
+      "editor.lineHeight": 24,
+      "terminal.integrated.fontFamily": "'JetBrains Mono', 'IBM Plex Sans Thai', ui-monospace, monospace",
+      "debug.console.fontFamily": "'JetBrains Mono', 'IBM Plex Sans Thai', ui-monospace, monospace",
+      "scm.inputFontFamily": "Inter, 'IBM Plex Sans Thai', system-ui, sans-serif",
+      "chat.fontFamily": "Inter, 'IBM Plex Sans Thai', system-ui, sans-serif",
+      "chat.editor.fontFamily": "'JetBrains Mono', 'IBM Plex Sans Thai', ui-monospace, monospace",
+      "markdown.preview.fontFamily": "Inter, 'IBM Plex Sans Thai', system-ui, sans-serif",
+      "markdown.preview.fontSize": 15
+    }
   }
 }
